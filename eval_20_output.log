@@ -1,0 +1,123 @@
+
+=== S1: starting (thread=889c3eea) ===
+Query: How many active employees does TechNova currently have?
+  -> readback: 'To confirm: you want the `count(*)` of `employee` records filtered to `employment_status='Active'`, ...'
+  -> approving
+[PASS] S1  (simple ) conf=0.99  coverage=2/2  cited=False  elapsed=59.5s  reason=ok
+
+=== S2: starting (thread=ca313753) ===
+Query: What is the current ESOP fair-market-value per share?
+[PASS] S2  (simple ) conf=0.98  coverage=1/1  cited=True  elapsed=41.6s  reason=ok
+
+=== S3: starting (thread=6a3d9f4a) ===
+Query: Which departments are based in Bangalore?
+[PASS] S3  (simple ) conf=0.99  coverage=2/2  cited=False  elapsed=11.8s  reason=ok
+
+=== S4: starting (thread=51c936aa) ===
+Query: What does the IT Asset Policy say about laptop allocation for senior engineering staff?
+[PASS] S4  (simple ) conf=0.97  coverage=2/2  cited=True  elapsed=33.8s  reason=ok
+
+=== S5: starting (thread=498ca53b) ===
+Query: How many Tier 1 customers are there?
+  -> readback: 'To confirm: you want the count of `customer` records filtered to `tier='Tier 1'`, using `count(*)`; ...'
+  -> approving
+[PASS] S5  (simple ) conf=0.86  coverage=1/1  cited=True  elapsed=31.6s  reason=ok
+
+=== M1: starting (thread=f7d1db30) ===
+Query: Show the average total CTC for each employee level across the company.
+  -> readback: 'To confirm: you want `AVG(total_ctc_inr_lakhs)` for each `level` across the company, using a join fr...'
+  -> approving
+[PASS] M1  (medium ) conf=0.97  coverage=2/2  cited=False  elapsed=19.7s  reason=ok
+
+=== M2: starting (thread=32bfbb4e) ===
+Query: Which department owns the most Critical-tier services?
+  -> readback: 'To confirm: you want the top `department_name`, joining `departments` to `products_services`, filter...'
+  -> approving
+[PASS] M2  (medium ) conf=0.89  coverage=2/2  cited=True  elapsed=72.2s  reason=ok
+
+=== M3: starting (thread=f1e65f01) ===
+Query: Break down our vendors by risk_status — how many in each bucket?
+  -> readback: 'To confirm: you want a breakdown of `vendor` records grouped by `risk_status`, returning `count(*)` ...'
+  -> approving
+[FAIL] M3  (medium ) conf=0.99  coverage=3/3  cited=False  elapsed=14.4s  reason=no PDF citation
+
+=== M4: starting (thread=0b0a6283) ===
+Query: What did the board say about data localization risks in APAC?
+  -> readback: 'To confirm: you want me to retrieve `board_minutes`, filtered to `region='APAC'` AND `topic='data_lo...'
+  -> approving
+[PASS] M4  (medium ) conf=0.98  coverage=3/3  cited=True  elapsed=25.9s  reason=ok
+
+=== M5: starting (thread=96361b97) ===
+Query: What's the total Capital Expenditure in FY2025-26, broken down by subcategory?
+  -> readback: 'To confirm: you want `SUM(amount)` for `financial_transaction`, filtered to `category='Capital Expen...'
+  -> approving
+[PASS] M5  (medium ) conf=0.98  coverage=3/3  cited=False  elapsed=16.2s  reason=ok
+
+=== C1: starting (thread=fc17a6bc) ===
+Query: Which L5+ employees hold ESOP grants, and what's the combined vested value at current FMV?
+  -> clarification r1: 'How should I determine the vested portion of each ESOP grant at current FMV, giv...'
+  -> answering: 'ESOP holders = employees with esop_units_granted > 0 in salary_records. Value = ...'
+  -> readback: 'To confirm: you want all employees filtered to `level >= 'L5'` AND `esop_units_granted > 0`, joined ...'
+  -> approving
+[PASS] C1  (complex) conf=0.93  coverage=2/2  cited=True  elapsed=114.0s  reason=ok
+
+=== C2: starting (thread=3290ba5a) ===
+Query: For each region, give me the top customer by ARR and the level of their account manager.
+  -> readback: 'To confirm: you want, for each `region`, the top `customer` ranked by `arr DESC` using `row_number()...'
+  -> approving
+[PASS] C2  (complex) conf=0.95  coverage=2/2  cited=False  elapsed=32.7s  reason=ok
+
+=== C3: starting (thread=25409d7d) ===
+Query: Show quarter-over-quarter revenue growth for APAC in FY2025-26.
+  -> readback: 'To confirm: you want quarter-over-quarter revenue growth computed from `amount` using `lag(amount)`,...'
+  -> approving
+[PASS] C3  (complex) conf=0.98  coverage=2/2  cited=False  elapsed=23.0s  reason=ok
+
+=== C4: starting (thread=c577044c) ===
+Query: Which Critical-tier services have uptime SLA below 99.9%? And per the architecture doc, what's the business risk when a Critical service is out?
+[PASS] C4  (complex) conf=0.93  coverage=2/2  cited=True  elapsed=89.3s  reason=ok
+
+=== C5: starting (thread=d8ec4c01) ===
+Query: Who reports directly to the CFO, what are their levels, and how much combined CTC do they represent?
+  -> readback: 'To confirm: you want all employees who report directly to the employee with `job_title='CFO'`, retur...'
+  -> approving
+[PASS] C5  (complex) conf=0.95  coverage=2/2  cited=False  elapsed=28.9s  reason=ok
+
+=== C6: starting (thread=20463d4f) ===
+Query: Which vendors have contracts ending in the next 12 months AND carry a Conditional or Suspended risk_status? What does the vendor policy say we should do?
+  -> readback: 'To confirm: you want all `vendor` records with `contract_end_date` in the next 12 months from today ...'
+  -> approving
+[PASS] C6  (complex) conf=0.95  coverage=2/2  cited=True  elapsed=48.8s  reason=ok
+
+=== C7: starting (thread=8713006b) ===
+Query: Heading into IPO, which of our Tier-1 APAC customers are either Churned or At Risk, and how much ARR does that represent?
+  -> readback: 'To confirm: you want `customer` records filtered to `tier='Tier 1'` AND `region='APAC'` AND `account...'
+  -> approving
+[FAIL] C7  (complex) conf=0.97  coverage=2/2  cited=False  elapsed=63.9s  reason=no PDF citation
+
+=== C8: starting (thread=99fbfa01) ===
+Query: What's our total AI infrastructure spend for FY2025-26 across all relevant departments, and how does that compare to the AI/ML budget allocation planned for FY2026-27?
+  -> clarification r1: 'Which data source should I use for the FY2025-26 AI infrastructure spend and FY2...'
+  -> answering: 'AI infrastructure spend = sum of GPU Compute (OpEx, Data & AI Research) + GPU Ha...'
+  -> readback: 'To confirm: you want `SUM(amount)` for `period_quarter LIKE 'FY2025-26'`, filtered to `department_na...'
+  -> approving
+[FAIL] C8  (complex) conf=0.95  coverage=1/2  cited=True  elapsed=140.4s  reason=coverage 50% < 80%
+
+=== C9: starting (thread=55059128) ===
+Query: For each SEV-1 incident reported in calendar year 2025, show the incident ref, the affected service, the reporter's name, and the remediation cost.
+  -> readback: 'To confirm: you want all `incident` records filtered to `severity='SEV-1'` and `reported_date` in ca...'
+  -> approving
+[PASS] C9  (complex) conf=0.91  coverage=2/2  cited=True  elapsed=64.4s  reason=ok
+
+=== C10: starting (thread=74c076a4) ===
+Query: What percentage of employees have completed every mandatory training module they were assigned, broken down by department? Include the policy threshold that flags a department.
+  -> clarification r1: 'For 'every mandatory training module they were assigned,' should I use only empl...'
+  -> answering: 'Percentage completed = employees where ALL their training_compliance rows have s...'
+  -> readback: 'To confirm: you want the percentage of `employee`s who completed **all** assigned mandatory `trainin...'
+  -> approving
+[PASS] C10 (complex) conf=0.99  coverage=2/2  cited=True  elapsed=96.0s  reason=ok
+
+===== OVERALL: 17/20 = 85% =====
+  complex  8/10 = 80%
+  medium   4/5 = 80%
+  simple   5/5 = 100%
